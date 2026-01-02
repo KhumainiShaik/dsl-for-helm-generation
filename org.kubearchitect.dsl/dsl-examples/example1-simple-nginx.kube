@@ -1,0 +1,8 @@
+app simple-nginx {
+  deployment web {
+    image "nginx:1.25"
+    replicas 2
+    container web image "nginx:1.25" port 80
+    service type ClusterIP port 80
+  }
+}

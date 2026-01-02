@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="ci-cd-platform" namespace="devops">
+  <components xsi:type="kubearchitect:StatefulComponent" name="jenkins" replicas="1" serviceName="jenkins">
+    <containers name="jenkins" image="jenkins/jenkins:lts">
+      <ports name="http" containerPort="8080" servicePort="80" protocol="TCP"/>
+      <ports name="jnlp" containerPort="50000" servicePort="50000" protocol="TCP"/>
+      <env key="JENKINS_OPTS" value="--prefix=/jenkins"/>
+      <env key="JAVA_OPTS" value="-Xmx2g"/>
+      <resources cpuRequest="1000m" memoryRequest="2Gi" cpuLimit="2000m" memoryLimit="4Gi"/>
+    </containers>
+    <services name="jenkins-service" type="LoadBalancer">
+      <ports name="http" containerPort="8080" servicePort="80" protocol="TCP"/>
+      <ports name="jnlp" containerPort="50000" servicePort="50000" protocol="TCP"/>
+    </services>
+    <storage size="100Gi" className="fast-ssd" accessMode="ReadWriteOnce"/>
+  </components>
+</kubearchitect:Application>

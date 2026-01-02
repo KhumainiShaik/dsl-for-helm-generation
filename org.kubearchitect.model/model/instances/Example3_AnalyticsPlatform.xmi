@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="analytics-platform" namespace="analytics-prod">
+  <components xsi:type="kubearchitect:DeploymentComponent" name="api" replicas="2" strategy="RollingUpdate">
+    <containers name="api-main" image="analytics-api:v2.1">
+      <ports containerPort="8080" servicePort="80" protocol="TCP"/>
+      <resources cpuRequest="500m" memoryRequest="512Mi" cpuLimit="1000m" memoryLimit="1Gi"/>
+    </containers>
+    <containers name="sidecar-logger" image="fluentd:v1.14">
+      <resources cpuRequest="100m" memoryRequest="128Mi"/>
+    </containers>
+    <services name="api-service" type="ClusterIP">
+      <ports containerPort="8080" servicePort="80" protocol="TCP"/>
+    </services>
+    <autoscaler minReplicas="2" maxReplicas="10" metricTarget="70" metricName="cpu"/>
+  </components>
+</kubearchitect:Application>

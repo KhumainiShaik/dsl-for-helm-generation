@@ -1,0 +1,7 @@
+app configurable {
+  deployment web {
+    image "web:1"
+    replicas 3
+    container web image "web:1" port 80
+  }
+}

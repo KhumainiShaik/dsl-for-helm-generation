@@ -1,0 +1,13 @@
+app micro {
+  deployment api {
+    image "micro/api:1"
+    container api image "micro/api:1" port 7000
+    service type ClusterIP port 7000
+  }
+
+  deployment worker {
+    image "micro/worker:1"
+    container worker image "micro/worker:1" port 9000
+    service type ClusterIP port 9000
+  }
+}

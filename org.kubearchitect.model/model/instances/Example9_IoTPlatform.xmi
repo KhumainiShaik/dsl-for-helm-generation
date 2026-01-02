@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="iot-platform" namespace="iot-prod">
+  <labels key="project" value="smart-city"/>
+  <components xsi:type="kubearchitect:StatefulComponent" name="kafka" replicas="3" serviceName="kafka-headless">
+    <containers name="kafka" image="confluentinc/cp-kafka:7.3.0">
+      <ports name="kafka" containerPort="9092" servicePort="9092" protocol="TCP"/>
+      <ports name="external" containerPort="9094" servicePort="9094" protocol="TCP"/>
+      <env key="KAFKA_BROKER_ID" valueFrom="fieldRef:metadata.name"/>
+      <env key="KAFKA_ZOOKEEPER_CONNECT" value="zookeeper:2181"/>
+      <env key="KAFKA_LOG_RETENTION_HOURS" value="168"/>
+      <resources cpuRequest="1000m" memoryRequest="2Gi" cpuLimit="2000m" memoryLimit="4Gi"/>
+    </containers>
+    <services name="kafka-service" type="ClusterIP">
+      <ports name="kafka" containerPort="9092" servicePort="9092" protocol="TCP"/>
+      <ports name="external" containerPort="9094" servicePort="9094" protocol="TCP"/>
+    </services>
+    <storage size="100Gi" className="fast-ssd" accessMode="ReadWriteOnce"/>
+  </components>
+  <components xsi:type="kubearchitect:StatefulComponent" name="clickhouse" replicas="2" serviceName="clickhouse-cluster">
+    <containers name="clickhouse" image="clickhouse/clickhouse-server:23.1">
+      <ports name="http" containerPort="8123" servicePort="8123" protocol="TCP"/>
+      <ports name="native" containerPort="9000" servicePort="9000" protocol="TCP"/>
+      <resources cpuRequest="2000m" memoryRequest="4Gi" cpuLimit="4000m" memoryLimit="8Gi"/>
+    </containers>
+    <services name="clickhouse-service" type="ClusterIP">
+      <ports name="http" containerPort="8123" servicePort="8123" protocol="TCP"/>
+      <ports name="native" containerPort="9000" servicePort="9000" protocol="TCP"/>
+    </services>
+    <storage size="500Gi" className="fast-ssd" accessMode="ReadWriteOnce"/>
+  </components>
+</kubearchitect:Application>

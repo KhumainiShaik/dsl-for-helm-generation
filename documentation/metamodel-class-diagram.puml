@@ -1,0 +1,187 @@
+@startuml KubeArchitect_Metamodel
+
+!define ABSTRACT_CLASS abstract class
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam class {
+    BackgroundColor<<Abstract>> LightBlue
+    BorderColor Black
+    ArrowColor Black
+}
+
+' Main Application Entry Point
+class Application {
+  +name: String
+  +namespace: String
+  +labels: Map<String,String>
+}
+
+' Abstract Component
+ABSTRACT_CLASS Component <<Abstract>> {
+  +name: String
+  +replicas: Integer
+  +ports: List<Port>
+  +env: List<EnvVar>
+}
+
+' Concrete Component Types
+class DeploymentComponent {
+  +strategy: String
+  +containers: List<Container>
+}
+
+class StatefulComponent {
+  +serviceName: String
+  +storage: StorageSpec
+  +containers: List<Container>
+}
+
+' Container Configuration
+class Container {
+  +name: String
+  +image: String
+  +command: List<String>
+  +args: List<String>
+  +ports: List<Port>
+  +env: List<EnvVar>
+  +resources: ResourceSpec
+  +probes: ProbeSpec
+}
+
+' Service Exposure
+class Service {
+  +name: String
+  +type: ServiceType
+  +ports: List<Port>
+  +selector: Map<String,String>
+}
+
+enum ServiceType {
+  ClusterIP
+  NodePort
+  LoadBalancer
+}
+
+' External Access
+class Ingress {
+  +name: String
+  +host: String
+  +tls: Boolean
+  +rules: List<IngressRule>
+}
+
+class IngressRule {
+  +path: String
+  +serviceName: String
+  +servicePort: Integer
+}
+
+' Scaling
+class Autoscaler {
+  +minReplicas: Integer
+  +maxReplicas: Integer
+  +metricTarget: Integer
+  +metricName: String
+}
+
+' Storage Configuration
+class StorageSpec {
+  +size: String
+  +className: String
+  +accessMode: String
+}
+
+' Resource Limits
+class ResourceSpec {
+  +cpuRequest: String
+  +memoryRequest: String
+  +cpuLimit: String
+  +memoryLimit: String
+}
+
+' Health Checks
+class ProbeSpec {
+  +httpPath: String
+  +httpPort: Integer
+  +initialDelaySeconds: Integer
+  +periodSeconds: Integer
+}
+
+' Configuration Primitives
+class EnvVar {
+  +key: String
+  +value: String
+  +valueFrom: String
+}
+
+class Port {
+  +name: String
+  +containerPort: Integer
+  +servicePort: Integer
+  +protocol: String
+}
+
+' Relationships - Composition (filled diamond)
+Application "1" *-- "*" Component : contains >
+Application "1" *-- "*" Ingress : exposes >
+
+' Inheritance
+Component <|-- DeploymentComponent
+Component <|-- StatefulComponent
+
+' Component Associations
+DeploymentComponent "1" *-- "1..*" Container : runs >
+StatefulComponent "1" *-- "1..*" Container : runs >
+StatefulComponent "1" *-- "1" StorageSpec : requires >
+Component "1" *-- "0..*" Service : exposes >
+Component "1" *-- "0..1" Autoscaler : scales >
+
+' Container Configuration
+Container "1" *-- "0..*" Port : exposes >
+Container "1" *-- "0..*" EnvVar : configures >
+Container "1" *-- "0..1" ResourceSpec : limits >
+Container "1" *-- "0..1" ProbeSpec : monitors >
+
+' Service Configuration
+Service "1" *-- "1..*" Port : maps >
+Service "1" -- "1" ServiceType : typed by >
+
+' Ingress Configuration
+Ingress "1" *-- "1..*" IngressRule : routes >
+
+' Notes for Clarity
+note top of Application
+  Entry point for complete
+  Kubernetes application definition
+end note
+
+note right of Component
+  Abstract base for all
+  deployable workloads
+end note
+
+note bottom of DeploymentComponent
+  Stateless workloads:
+  - Web servers
+  - API services
+  - Background workers
+end note
+
+note bottom of StatefulComponent
+  Stateful workloads:
+  - Databases
+  - Caches
+  - Message queues
+end note
+
+note left of Autoscaler
+  Horizontal Pod Autoscaling
+  based on CPU/memory metrics
+end note
+
+note right of Ingress
+  HTTP/HTTPS routing
+  with TLS termination
+end note
+
+@enduml

@@ -1,0 +1,7 @@
+app config-demo {
+  deployment configapp {
+    image "config-app:1"
+    container configapp image "config-app:1" port 8080
+    configMapRef app-config configName: app-config
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="my-webapp" namespace="production">
+  <components xsi:type="kubearchitect:DeploymentComponent" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="web" replicas="3" strategy="RollingUpdate">
+    <containers name="nginx" image="nginx:1.21">
+      <ports name="http" containerPort="80" servicePort="80" protocol="TCP"/>
+    </containers>
+    <services name="web-service" type="ClusterIP">
+      <ports name="http" containerPort="80" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+</kubearchitect:Application>

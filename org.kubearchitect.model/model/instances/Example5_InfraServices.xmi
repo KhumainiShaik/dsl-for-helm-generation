@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="infra-services" namespace="shared-services">
+  <components xsi:type="kubearchitect:StatefulComponent" name="redis-cache" replicas="3" serviceName="redis-cluster">
+    <containers name="redis" image="redis:7.0-alpine" command="redis-server" args="--appendonly yes" args="--cluster-enabled yes">
+      <ports containerPort="6379" servicePort="6379" protocol="TCP"/>
+    </containers>
+    <services name="redis-service" type="ClusterIP">
+      <ports containerPort="6379" servicePort="6379" protocol="TCP"/>
+    </services>
+    <storage size="10Gi" className="standard" accessMode="ReadWriteOnce"/>
+  </components>
+  <components xsi:type="kubearchitect:StatefulComponent" name="rabbitmq" replicas="1" serviceName="rabbitmq-service">
+    <containers name="rabbitmq" image="rabbitmq:3.11-management">
+      <ports name="amqp" containerPort="5672" servicePort="5672" protocol="TCP"/>
+      <ports name="management" containerPort="15672" servicePort="15672" protocol="TCP"/>
+      <resources cpuRequest="500m" memoryRequest="1Gi" cpuLimit="1000m" memoryLimit="2Gi"/>
+    </containers>
+    <services name="rabbitmq-service" type="ClusterIP">
+      <ports name="amqp" containerPort="5672" servicePort="5672" protocol="TCP"/>
+      <ports name="management" containerPort="15672" servicePort="15672" protocol="TCP"/>
+    </services>
+    <storage size="15Gi" className="standard" accessMode="ReadWriteOnce"/>
+  </components>
+</kubearchitect:Application>

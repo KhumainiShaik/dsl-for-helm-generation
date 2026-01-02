@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="blog-platform" namespace="default">
+  <components xsi:type="kubearchitect:DeploymentComponent" name="wordpress" replicas="2" strategy="RollingUpdate">
+    <containers name="wordpress" image="wordpress:6.0">
+      <ports containerPort="80" servicePort="80" protocol="TCP"/>
+      <env key="WORDPRESS_DB_HOST" value="postgres-service:5432"/>
+      <env key="WORDPRESS_DB_NAME" value="blogdb"/>
+    </containers>
+    <services name="wordpress-service" type="LoadBalancer">
+      <ports containerPort="80" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+  <components xsi:type="kubearchitect:StatefulComponent" name="postgres" replicas="1" serviceName="postgres-service">
+    <containers name="postgres" image="postgres:13">
+      <ports containerPort="5432" servicePort="5432" protocol="TCP"/>
+      <env key="POSTGRES_DB" value="blogdb"/>
+    </containers>
+    <services name="postgres-service" type="ClusterIP">
+      <ports containerPort="5432" servicePort="5432" protocol="TCP"/>
+    </services>
+    <storage size="20Gi" className="standard" accessMode="ReadWriteOnce"/>
+  </components>
+</kubearchitect:Application>

@@ -1,0 +1,8 @@
+app loadtest {
+  deployment worker {
+    image "worker:latest"
+    replicas 2
+    container worker image "worker:latest" port 8080
+  }
+  hpa min 2 max 10 cpuPercent 75
+}

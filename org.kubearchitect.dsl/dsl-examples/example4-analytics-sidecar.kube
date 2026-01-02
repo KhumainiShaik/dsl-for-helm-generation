@@ -1,0 +1,10 @@
+app analytics {
+  deployment api {
+    image "analytics/api:2"
+    replicas 2
+    container api image "analytics/api:2" port 9090
+      resources { cpu "500m" mem "512Mi" }
+    container envoy image "envoy:1.24"
+    service type ClusterIP port 9090
+  }
+}

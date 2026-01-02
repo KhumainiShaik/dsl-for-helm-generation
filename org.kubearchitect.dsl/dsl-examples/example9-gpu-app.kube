@@ -1,0 +1,7 @@
+app gpu-app {
+  deployment trainer {
+    image "trainer:gpu"
+    replicas 1
+    container trainer image "trainer:gpu" resources { cpu "2000m" mem "8Gi" }
+  }
+}

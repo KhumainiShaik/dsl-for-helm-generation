@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="ml-inference" namespace="ml-prod">
+  <components xsi:type="kubearchitect:DeploymentComponent" name="model-server" replicas="2" strategy="Recreate">
+    <containers name="tensorflow-serving" image="tensorflow/serving:2.11.0-gpu">
+      <ports name="rest" containerPort="8501" servicePort="80" protocol="TCP"/>
+      <ports name="grpc" containerPort="8500" servicePort="8500" protocol="TCP"/>
+      <env key="MODEL_NAME" value="resnet50"/>
+      <env key="MODEL_BASE_PATH" value="/models"/>
+      <resources cpuRequest="2000m" memoryRequest="4Gi" cpuLimit="4000m" memoryLimit="8Gi"/>
+    </containers>
+    <services name="ml-service" type="ClusterIP">
+      <ports name="rest" containerPort="8501" servicePort="80" protocol="TCP"/>
+      <ports name="grpc" containerPort="8500" servicePort="8500" protocol="TCP"/>
+    </services>
+    <autoscaler minReplicas="2" maxReplicas="5" metricTarget="75" metricName="cpu"/>
+  </components>
+</kubearchitect:Application>

@@ -1,0 +1,25 @@
+app storefront {
+  deployment frontend {
+    image "store/front:1"
+    container front image "store/front:1" port 80
+    service type ClusterIP port 80
+  }
+
+  deployment backend {
+    image "store/back:1"
+    container back image "store/back:1" port 8080
+    service type ClusterIP port 8080
+  }
+
+  stateful postgres {
+    image "postgres:15"
+    storage "8Gi"
+  }
+
+  stateful redis {
+    image "redis:7"
+    storage "3Gi"
+  }
+
+  ingress host "store.example.com" tls true
+}

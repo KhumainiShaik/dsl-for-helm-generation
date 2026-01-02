@@ -1,0 +1,7 @@
+app redis {
+  stateful cache {
+    image "redis:7"
+    storage "5Gi"
+    service type ClusterIP port 6379
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="monitoring" namespace="observability">
+  <components xsi:type="kubearchitect:StatefulComponent" name="prometheus" replicas="1" serviceName="prometheus">
+    <containers name="prometheus" image="prom/prometheus:v2.40.0" args="--config.file=/etc/prometheus/prometheus.yml" args="--storage.tsdb.retention.time=30d">
+      <ports containerPort="9090" servicePort="9090" protocol="TCP"/>
+      <resources cpuRequest="500m" memoryRequest="2Gi" cpuLimit="2000m" memoryLimit="4Gi"/>
+    </containers>
+    <services name="prometheus-service" type="ClusterIP">
+      <ports containerPort="9090" servicePort="9090" protocol="TCP"/>
+    </services>
+    <storage size="200Gi" className="standard" accessMode="ReadWriteOnce"/>
+  </components>
+  <components xsi:type="kubearchitect:DeploymentComponent" name="grafana" replicas="1" strategy="RollingUpdate">
+    <containers name="grafana" image="grafana/grafana:9.3.0">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+      <env key="GF_SERVER_ROOT_URL" value="https://grafana.example.com"/>
+      <env key="GF_AUTH_ANONYMOUS_ENABLED" value="false"/>
+      <probes httpPath="/api/health" httpPort="3000" initialDelaySeconds="30" periodSeconds="10"/>
+    </containers>
+    <services name="grafana-service" type="LoadBalancer">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+</kubearchitect:Application>

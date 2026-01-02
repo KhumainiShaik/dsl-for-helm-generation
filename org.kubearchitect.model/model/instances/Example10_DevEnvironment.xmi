@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="dev-environment" namespace="development">
+  <labels key="environment" value="dev"/>
+  <labels key="auto-delete" value="true"/>
+  <components xsi:type="kubearchitect:DeploymentComponent" name="frontend-dev" replicas="1" strategy="Recreate">
+    <containers name="vite-dev-server" image="node:18-alpine" command="npm" args="run" args="dev">
+      <ports containerPort="5173" servicePort="80" protocol="TCP"/>
+      <env key="VITE_API_URL" value="http://backend-dev-service/api"/>
+    </containers>
+    <services name="frontend-dev-service" type="NodePort">
+      <ports containerPort="5173" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+  <components xsi:type="kubearchitect:DeploymentComponent" name="backend-dev" replicas="1" strategy="Recreate">
+    <containers name="nodemon" image="node:18" command="npx" args="nodemon" args="--watch src" args="src/server.js">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+      <env key="NODE_ENV" value="development"/>
+      <env key="DB_URL" value="postgres://user:pass@postgres-dev:5432/devdb"/>
+    </containers>
+    <services name="backend-dev-service" type="ClusterIP">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+  <components xsi:type="kubearchitect:StatefulComponent" name="postgres-dev" replicas="1" serviceName="postgres-dev">
+    <containers name="postgres" image="postgres:15-alpine">
+      <ports containerPort="5432" servicePort="5432" protocol="TCP"/>
+      <env key="POSTGRES_DB" value="devdb"/>
+      <env key="POSTGRES_USER" value="user"/>
+      <env key="POSTGRES_PASSWORD" value="pass"/>
+    </containers>
+    <services name="postgres-dev-service" type="ClusterIP">
+      <ports containerPort="5432" servicePort="5432" protocol="TCP"/>
+    </services>
+    <storage size="5Gi" className="standard" accessMode="ReadWriteOnce"/>
+  </components>
+</kubearchitect:Application>

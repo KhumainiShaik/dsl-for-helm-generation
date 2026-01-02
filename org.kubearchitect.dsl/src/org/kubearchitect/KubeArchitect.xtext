@@ -1,0 +1,125 @@
+grammar org.kubearchitect.KubeArchitect with org.eclipse.xtext.common.Terminals
+
+generate kubeArchitect "http://www.kubearchitect.org/KubeArchitect"
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+// ==========================================
+// ROOT MODEL
+// ==========================================
+Model:
+  apps+=App*;
+
+// ==========================================
+// APPLICATION
+// ==========================================
+App:
+  'app' name=ID '{'
+    (namespace=STRING)?
+    (labels+=Label)*
+    components+=Component+
+    (ingress=Ingress)?
+    autoscaler=Autoscaler?
+  '}';
+
+Label:
+  'label' key=ID '=' value=STRING;
+
+// ==========================================
+// COMPONENT (Abstract)
+// ==========================================
+Component:
+  Deployment | Stateful;
+
+// ==========================================
+// DEPLOYMENT (Stateless)
+// ==========================================
+Deployment:
+  'deployment' name=ID '{'
+    ('image' image=STRING)?
+    ('replicas' replicas=INT)?
+    (containers+=Container)+
+    (service=Service)?
+    (secretRefs+=SecretRef)*
+    (configMapRefs+=ConfigMapRef)*
+  '}';
+
+// ==========================================
+// STATEFUL (StatefulSet)
+// ==========================================
+Stateful:
+  'stateful' name=ID '{'
+    'image' image=STRING
+    'storage' storage=STRING
+    (service=Service)?
+  '}';
+
+// ==========================================
+// CONTAINER
+// ==========================================
+Container:
+  'container' name=ID
+  'image' image=STRING
+  ('port' port=INT)?
+  (resources=Resources)?;
+
+// ==========================================
+// SERVICE
+// ==========================================
+Service:
+  'service' 'type' type=ServiceType
+  ('port' port=INT)?;
+
+enum ServiceType:
+  ClusterIP | NodePort | LoadBalancer;
+
+// ==========================================
+// RESOURCES
+// ==========================================
+Resources:
+  'resources' '{'
+    ('cpu' cpu=STRING)?
+    ('mem' mem=STRING)?
+  '}';
+
+// ==========================================
+// AUTOSCALER (HPA)
+// ==========================================
+Autoscaler:
+  'hpa'
+  'min' min=INT
+  'max' max=INT
+  'cpuPercent' cpuPercent=INT;
+
+// ==========================================
+// INGRESS
+// ==========================================
+Ingress:
+  'ingress'
+  'host' host=STRING
+  ('tls' tls=BOOLEAN)?;
+
+// ==========================================
+// SECRET REFERENCE
+// ==========================================
+SecretRef:
+  'secretRef' name=ID
+  'secretName:' secretName=ID
+  'key:' key=ID;
+
+// ==========================================
+// CONFIGMAP REFERENCE
+// ==========================================
+ConfigMapRef:
+  'configMapRef' name=ID
+  'configName:' configName=ID;
+
+// ==========================================
+// TERMINAL RULES (Enhanced)
+// ==========================================
+terminal BOOLEAN returns ecore::EBoolean:
+  'true' | 'false';
+
+// Override ID to allow hyphens for Kubernetes naming conventions
+@Override
+terminal ID:
+  ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9'|'-')*;

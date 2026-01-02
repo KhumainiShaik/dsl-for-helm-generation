@@ -1,0 +1,9 @@
+app shop {
+  deployment frontend {
+    image "shop/ui:2.0"
+    container ui image "shop/ui:2.0" port 80
+    service type ClusterIP port 80
+  }
+
+  ingress host "shop.example.com" tls true
+}

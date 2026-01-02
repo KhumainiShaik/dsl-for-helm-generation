@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kubearchitect:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kubearchitect="http://www.kubearchitect.org/model" name="ecommerce" namespace="production">
+  <labels key="environment" value="production"/>
+  <labels key="team" value="platform"/>
+  <components xsi:type="kubearchitect:DeploymentComponent" name="storefront" replicas="3" strategy="RollingUpdate">
+    <containers name="nextjs-app" image="ecommerce-frontend:v1.0">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+      <probes httpPath="/health" httpPort="3000" initialDelaySeconds="15" periodSeconds="10"/>
+    </containers>
+    <services name="storefront-service" type="ClusterIP">
+      <ports containerPort="3000" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+  <components xsi:type="kubearchitect:DeploymentComponent" name="api-backend" replicas="2" strategy="RollingUpdate">
+    <containers name="node-api" image="ecommerce-api:v2.3">
+      <ports containerPort="4000" servicePort="80" protocol="TCP"/>
+      <env key="DB_HOST" value="mysql-service"/>
+      <env key="DB_PORT" value="3306"/>
+      <env key="DB_PASSWORD" valueFrom="secret:mysql-password"/>
+    </containers>
+    <services name="api-service" type="ClusterIP">
+      <ports containerPort="4000" servicePort="80" protocol="TCP"/>
+    </services>
+  </components>
+  <components xsi:type="kubearchitect:StatefulComponent" name="mysql" replicas="1" serviceName="mysql-service">
+    <containers name="mysql" image="mysql:8.0">
+      <ports containerPort="3306" servicePort="3306" protocol="TCP"/>
+    </containers>
+    <services name="mysql-service" type="ClusterIP">
+      <ports containerPort="3306" servicePort="3306" protocol="TCP"/>
+    </services>
+    <storage size="50Gi" className="fast-ssd" accessMode="ReadWriteOnce"/>
+  </components>
+  <ingresses name="main-ingress" host="shop.example.com" tls="true">
+    <rules path="/" serviceName="storefront-service" servicePort="80"/>
+    <rules path="/api" serviceName="api-service" servicePort="80"/>
+  </ingresses>
+</kubearchitect:Application>

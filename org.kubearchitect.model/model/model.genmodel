@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/org.kubearchitect.model/src" modelPluginID="org.kubearchitect.model"
+    modelName="Model" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>model.ecore</foreignModel>
+  <genPackages prefix="Kubearchitect" disposableProviderFactory="true" ecorePackage="model.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="model.ecore#//ServiceType">
+      <genEnumLiterals ecoreEnumLiteral="model.ecore#//ServiceType/ClusterIP"/>
+      <genEnumLiterals ecoreEnumLiteral="model.ecore#//ServiceType/NodePort"/>
+      <genEnumLiterals ecoreEnumLiteral="model.ecore#//ServiceType/LoadBalancer"/>
+    </genEnums>
+    <genClasses ecoreClass="model.ecore#//Application">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Application/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Application/namespace"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Application/labels"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Application/components"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Application/ingresses"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="model.ecore#//Component">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Component/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Component/replicas"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Component/ports"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Component/env"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Component/services"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Component/autoscaler"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//DeploymentComponent">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//DeploymentComponent/strategy"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//DeploymentComponent/containers"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//StatefulComponent">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//StatefulComponent/serviceName"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//StatefulComponent/storage"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//StatefulComponent/containers"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//Container">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Container/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Container/image"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Container/command"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Container/args"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Container/ports"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Container/env"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Container/resources"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Container/probes"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//Service">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Service/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Service/type"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Service/ports"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Service/selector"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//Ingress">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Ingress/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Ingress/host"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Ingress/tls"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference model.ecore#//Ingress/rules"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//IngressRule">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//IngressRule/path"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//IngressRule/serviceName"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//IngressRule/servicePort"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//Autoscaler">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Autoscaler/minReplicas"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Autoscaler/maxReplicas"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Autoscaler/metricTarget"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Autoscaler/metricName"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//StorageSpec">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//StorageSpec/size"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//StorageSpec/className"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//StorageSpec/accessMode"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//ResourceSpec">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ResourceSpec/cpuRequest"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ResourceSpec/memoryRequest"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ResourceSpec/cpuLimit"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ResourceSpec/memoryLimit"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//ProbeSpec">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ProbeSpec/httpPath"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ProbeSpec/httpPort"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ProbeSpec/initialDelaySeconds"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//ProbeSpec/periodSeconds"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//EnvVar">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//EnvVar/key"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//EnvVar/value"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//EnvVar/valueFrom"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//Port">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Port/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Port/containerPort"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Port/servicePort"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//Port/protocol"/>
+    </genClasses>
+    <genClasses ecoreClass="model.ecore#//EStringToStringMapEntry">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//EStringToStringMapEntry/key"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute model.ecore#//EStringToStringMapEntry/value"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

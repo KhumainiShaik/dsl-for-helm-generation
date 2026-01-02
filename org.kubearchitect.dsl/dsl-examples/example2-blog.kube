@@ -1,0 +1,14 @@
+app blog {
+  deployment web {
+    image "myblog/web:1.0"
+    replicas 3
+    container web image "myblog/web:1.0" port 8080
+    service type ClusterIP port 8080
+  }
+
+  stateful db {
+    image "postgres:15"
+    storage "10Gi"
+    service type ClusterIP port 5432
+  }
+}
