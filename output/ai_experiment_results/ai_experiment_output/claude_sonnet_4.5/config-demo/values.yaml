@@ -1,0 +1,10 @@
+# Default values for config-demo
+nameOverride: ""
+fullnameOverride: ""
+
+configapp:
+  image: config-app:1
+  replicas: 1
+  port: 8080
+  configMap:
+    name: app-config

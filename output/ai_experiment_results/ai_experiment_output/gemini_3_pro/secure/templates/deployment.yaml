@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+      - name: auth
+        image: {{ .Values.auth.image }}
+        ports:
+        - containerPort: {{ .Values.auth.port }}
+        env:
+        - name: {{ .Values.auth.dbSecret.envName }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.auth.dbSecret.name }}
+              key: {{ .Values.auth.dbSecret.key }}

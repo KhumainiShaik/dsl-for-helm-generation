@@ -1,0 +1,17 @@
+# Default values for shop
+nameOverride: ""
+fullnameOverride: ""
+
+frontend:
+  image: shop/ui:2.0
+  replicas: 1
+  port: 80
+  service:
+    type: ClusterIP
+    port: 80
+
+ingress:
+  enabled: true
+  host: shop.example.com
+  tls: true
+  tlsSecretName: shop-tls

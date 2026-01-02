@@ -1,0 +1,10 @@
+apps:
+  gpu-app:
+    components:
+      trainer:
+        replicas: 1
+        containers:
+        - {name: trainer, image: 'trainer:gpu', port: 8080}
+        image: trainer:gpu
+        port: 8080
+        resources: {cpu: 2000m, mem: 8Gi}

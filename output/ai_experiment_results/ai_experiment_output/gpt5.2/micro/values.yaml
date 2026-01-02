@@ -1,0 +1,20 @@
+nameOverride: ""
+fullnameOverride: ""
+
+api:
+  replicas: 1
+  image: "micro/api:1"
+  imagePullPolicy: IfNotPresent
+  containerPort: 7000
+  service:
+    type: ClusterIP
+    port: 7000
+
+worker:
+  replicas: 1
+  image: "micro/worker:1"
+  imagePullPolicy: IfNotPresent
+  containerPort: 9000
+  service:
+    type: ClusterIP
+    port: 9000

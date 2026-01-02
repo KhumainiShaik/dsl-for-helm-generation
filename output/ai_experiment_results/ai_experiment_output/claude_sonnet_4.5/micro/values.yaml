@@ -1,0 +1,19 @@
+# Default values for micro
+nameOverride: ""
+fullnameOverride: ""
+
+api:
+  image: micro/api:1
+  replicas: 1
+  port: 7000
+  service:
+    type: ClusterIP
+    port: 7000
+
+worker:
+  image: micro/worker:1
+  replicas: 1
+  port: 9000
+  service:
+    type: ClusterIP
+    port: 9000

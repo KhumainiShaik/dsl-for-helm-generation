@@ -1,0 +1,19 @@
+# Default values for blog
+nameOverride: ""
+fullnameOverride: ""
+
+web:
+  image: myblog/web:1.0
+  replicas: 3
+  port: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+
+db:
+  image: postgres:15
+  storage: 10Gi
+  port: 5432
+  service:
+    type: ClusterIP
+    port: 5432

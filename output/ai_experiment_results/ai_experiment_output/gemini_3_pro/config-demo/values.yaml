@@ -1,0 +1,4 @@
+configapp:
+  image: "config-app:1"
+  port: 8080
+  configMapName: app-config

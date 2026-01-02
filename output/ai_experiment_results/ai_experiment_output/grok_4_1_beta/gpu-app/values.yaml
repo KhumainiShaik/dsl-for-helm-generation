@@ -1,0 +1,10 @@
+trainer:
+  image: "trainer:gpu"
+  replicas: 1
+  resources:
+    limits:
+      cpu: "2000m"
+      memory: "8Gi"
+    requests:
+      cpu: "2000m"
+      memory: "8Gi"

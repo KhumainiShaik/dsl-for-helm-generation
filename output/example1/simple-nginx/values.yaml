@@ -1,0 +1,10 @@
+apps:
+  simple-nginx:
+    components:
+      web:
+        replicas: 2
+        service: {type: ClusterIP, port: 80}
+        containers:
+        - {name: web, image: 'nginx:1.25', port: 80}
+        image: nginx:1.25
+        port: 80

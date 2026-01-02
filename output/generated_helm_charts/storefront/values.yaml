@@ -1,0 +1,20 @@
+apps:
+  storefront:
+    components:
+      frontend:
+        replicas: 1
+        service: {type: ClusterIP, port: 80}
+        containers:
+        - {name: front, image: 'store/front:1', port: 80}
+        image: store/front:1
+        port: 80
+      backend:
+        replicas: 1
+        service: {type: ClusterIP, port: 8080}
+        containers:
+        - {name: back, image: 'store/back:1', port: 8080}
+        image: store/back:1
+        port: 8080
+      postgres: {image: 'postgres:15', storage: 8Gi}
+      redis: {image: 'redis:7', storage: 3Gi}
+    ingress: {host: store.example.com, tls: true}

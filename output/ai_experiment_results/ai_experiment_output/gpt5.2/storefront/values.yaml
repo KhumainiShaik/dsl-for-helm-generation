@@ -1,0 +1,45 @@
+nameOverride: ""
+fullnameOverride: ""
+
+frontend:
+  replicas: 1
+  image: "store/front:1"
+  imagePullPolicy: IfNotPresent
+  containerPort: 80
+  service:
+    type: ClusterIP
+    port: 80
+
+backend:
+  replicas: 1
+  image: "store/back:1"
+  imagePullPolicy: IfNotPresent
+  containerPort: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+
+postgres:
+  replicas: 1
+  image: "postgres:15"
+  imagePullPolicy: IfNotPresent
+  containerPort: 5432
+  persistence:
+    size: "8Gi"
+
+redis:
+  replicas: 1
+  image: "redis:7"
+  imagePullPolicy: IfNotPresent
+  containerPort: 6379
+  persistence:
+    size: "3Gi"
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  host: "store.example.com"
+  tls:
+    enabled: true
+    secretName: ""

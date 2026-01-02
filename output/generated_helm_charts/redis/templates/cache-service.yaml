@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "chart.fullname" . }}-redis-cache
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+    component: cache
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ index .Values.apps "redis" "components" "cache" "service" "port" | default 6379 }}
+      targetPort: {{ index .Values.apps "redis" "components" "cache" "service" "port" | default 6379 }}
+      protocol: TCP
+  selector:
+    app: {{ include "chart.fullname" . }}
+    component: cache

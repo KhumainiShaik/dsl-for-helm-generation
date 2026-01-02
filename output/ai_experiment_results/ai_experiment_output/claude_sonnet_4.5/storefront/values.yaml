@@ -1,0 +1,35 @@
+# Default values for storefront
+nameOverride: ""
+fullnameOverride: ""
+
+frontend:
+  image: store/front:1
+  replicas: 1
+  port: 80
+  service:
+    type: ClusterIP
+    port: 80
+
+backend:
+  image: store/back:1
+  replicas: 1
+  port: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+
+postgres:
+  image: postgres:15
+  storage: 8Gi
+  port: 5432
+
+redis:
+  image: redis:7
+  storage: 3Gi
+  port: 6379
+
+ingress:
+  enabled: true
+  host: store.example.com
+  tls: true
+  tlsSecretName: storefront-tls

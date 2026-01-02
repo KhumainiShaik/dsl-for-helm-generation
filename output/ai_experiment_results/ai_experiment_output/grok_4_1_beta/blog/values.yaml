@@ -1,0 +1,17 @@
+web:
+  image:
+    repository: myblog/web
+    tag: "1.0"
+  replicas: 3
+  service:
+    port: 8080
+    type: ClusterIP
+
+db:
+  image:
+    repository: postgres
+    tag: "15"
+  storage: 10Gi
+  service:
+    port: 5432
+    type: ClusterIP

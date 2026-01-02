@@ -1,0 +1,13 @@
+nameOverride: ""
+fullnameOverride: ""
+
+cache:
+  replicas: 1
+  image: "redis:7"
+  imagePullPolicy: IfNotPresent
+  containerPort: 6379
+  service:
+    type: ClusterIP
+    port: 6379
+  persistence:
+    size: "5Gi"

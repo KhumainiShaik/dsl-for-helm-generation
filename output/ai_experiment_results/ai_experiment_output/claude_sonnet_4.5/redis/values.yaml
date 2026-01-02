@@ -1,0 +1,12 @@
+# Default values for redis
+nameOverride: ""
+fullnameOverride: ""
+
+cache:
+  image: redis:7
+  replicas: 1
+  storage: 5Gi
+  port: 6379
+  service:
+    type: ClusterIP
+    port: 6379

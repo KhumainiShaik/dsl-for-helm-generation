@@ -1,0 +1,8 @@
+# Default values for configurable
+nameOverride: ""
+fullnameOverride: ""
+
+web:
+  image: web:1
+  replicas: 3
+  port: 80

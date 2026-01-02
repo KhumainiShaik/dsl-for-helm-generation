@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-analytics-api
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+    component: api
+spec:
+  replicas: {{ index .Values.apps "analytics" "components" "api" "replicas" | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ include "chart.fullname" . }}
+      component: api
+  template:
+    metadata:
+      labels:
+        app: {{ include "chart.fullname" . }}
+        component: api
+    spec:
+      containers:
+        - name: api
+          image: {{ index .Values.apps "analytics" "components" "api" "image" | default "nginx:latest" }}
+          ports:
+            - containerPort: {{ index .Values.apps "analytics" "components" "api" "port" | default 8080 }}
+          resources:
+            requests:
+              cpu: {{ index .Values.apps "analytics" "components" "api" "resources" "cpu" | default "100m" }}
+              memory: {{ index .Values.apps "analytics" "components" "api" "resources" "mem" | default "128Mi" }}
+        - name: envoy
+          image: {{ index .Values.apps "analytics" "components" "api" "image" | default "nginx:latest" }}
+          ports:
+            - containerPort: {{ index .Values.apps "analytics" "components" "api" "port" | default 8080 }}

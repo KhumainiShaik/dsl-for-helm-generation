@@ -1,0 +1,7 @@
+api:
+  image: "micro/api:1"
+  port: 7000
+
+worker:
+  image: "micro/worker:1"
+  port: 9000

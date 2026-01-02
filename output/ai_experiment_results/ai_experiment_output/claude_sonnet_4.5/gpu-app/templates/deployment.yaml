@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-trainer
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    component: trainer
+spec:
+  replicas: {{ .Values.trainer.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      component: trainer
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        component: trainer
+    spec:
+      containers:
+      - name: trainer
+        image: {{ .Values.trainer.image }}
+        resources:
+          requests:
+            cpu: {{ .Values.trainer.resources.cpu }}
+            memory: {{ .Values.trainer.resources.memory }}
+          limits:
+            cpu: {{ .Values.trainer.resources.cpu }}
+            memory: {{ .Values.trainer.resources.memory }}

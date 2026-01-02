@@ -1,0 +1,11 @@
+apps:
+  shop:
+    components:
+      frontend:
+        replicas: 1
+        service: {type: ClusterIP, port: 80}
+        containers:
+        - {name: ui, image: 'shop/ui:2.0', port: 80}
+        image: shop/ui:2.0
+        port: 80
+    ingress: {host: shop.example.com, tls: true}

@@ -1,0 +1,19 @@
+frontend:
+  image: "store/front:1"
+  port: 80
+
+backend:
+  image: "store/back:1"
+  port: 8080
+
+postgres:
+  image: "postgres:15"
+  storage: "8Gi"
+
+redis:
+  image: "redis:7"
+  storage: "3Gi"
+
+ingress:
+  host: "store.example.com"
+  tls: true

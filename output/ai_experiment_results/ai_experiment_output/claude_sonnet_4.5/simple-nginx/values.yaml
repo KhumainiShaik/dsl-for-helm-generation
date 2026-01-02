@@ -1,0 +1,11 @@
+# Default values for simple-nginx
+nameOverride: ""
+fullnameOverride: ""
+
+web:
+  image: nginx:1.25
+  replicas: 2
+  port: 80
+  service:
+    type: ClusterIP
+    port: 80

@@ -1,0 +1,18 @@
+# Default values for analytics
+nameOverride: ""
+fullnameOverride: ""
+
+api:
+  replicas: 2
+  port: 9090
+  containers:
+    api:
+      image: analytics/api:2
+      resources:
+        cpu: 500m
+        memory: 512Mi
+    envoy:
+      image: envoy:1.24
+  service:
+    type: ClusterIP
+    port: 9090

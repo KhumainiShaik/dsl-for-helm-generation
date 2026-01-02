@@ -1,0 +1,13 @@
+# Default values for loadtest
+nameOverride: ""
+fullnameOverride: ""
+
+worker:
+  image: worker:latest
+  replicas: 2
+  port: 8080
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 10
+  cpuPercent: 75

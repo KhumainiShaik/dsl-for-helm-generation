@@ -1,0 +1,7 @@
+auth:
+  image: "auth:1"
+  port: 8081
+  dbSecret:
+    name: db-credentials
+    key: password
+    envName: DB_PASS

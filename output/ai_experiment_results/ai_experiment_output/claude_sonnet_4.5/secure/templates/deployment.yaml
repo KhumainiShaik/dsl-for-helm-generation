@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-auth
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    component: auth
+spec:
+  replicas: {{ .Values.auth.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      component: auth
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        component: auth
+    spec:
+      containers:
+      - name: auth
+        image: {{ .Values.auth.image }}
+        ports:
+        - name: http
+          containerPort: {{ .Values.auth.port }}
+          protocol: TCP
+        env:
+        - name: {{ .Values.auth.secretEnv.name }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.auth.secretEnv.secretName }}
+              key: {{ .Values.auth.secretEnv.key }}

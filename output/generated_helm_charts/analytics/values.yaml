@@ -1,0 +1,12 @@
+apps:
+  analytics:
+    components:
+      api:
+        replicas: 2
+        service: {type: ClusterIP, port: 9090}
+        containers:
+        - {name: api, image: 'analytics/api:2', port: 9090}
+        - {name: envoy, image: 'envoy:1.24', port: 8080}
+        image: analytics/api:2
+        port: 9090
+        resources: {cpu: 500m, mem: 512Mi}

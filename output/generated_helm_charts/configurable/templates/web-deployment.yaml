@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-configurable-web
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+    component: web
+spec:
+  replicas: {{ index .Values.apps "configurable" "components" "web" "replicas" | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ include "chart.fullname" . }}
+      component: web
+  template:
+    metadata:
+      labels:
+        app: {{ include "chart.fullname" . }}
+        component: web
+    spec:
+      containers:
+        - name: web
+          image: {{ index .Values.apps "configurable" "components" "web" "image" | default "nginx:latest" }}
+          ports:
+            - containerPort: {{ index .Values.apps "configurable" "components" "web" "port" | default 8080 }}

@@ -1,0 +1,14 @@
+api:
+  image: "analytics/api:2"
+  replicas: 2
+  port: 9090
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+    requests:
+      cpu: "500m"
+      memory: "512Mi"
+
+sidecar:
+  image: "envoy:1.24"

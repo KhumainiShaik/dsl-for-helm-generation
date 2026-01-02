@@ -1,0 +1,4 @@
+cache:
+  image: "redis:7"
+  storage: "5Gi"
+  port: 6379

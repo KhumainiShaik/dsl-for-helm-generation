@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-configapp
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: configapp
+spec:
+  replicas: {{ .Values.configapp.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: configapp
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: configapp
+    spec:
+      containers:
+        - name: configapp
+          image: {{ .Values.configapp.image | quote }}
+          imagePullPolicy: {{ .Values.configapp.imagePullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.configapp.containerPort }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.configapp.configMap.name | quote }}

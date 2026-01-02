@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-trainer
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: trainer
+spec:
+  replicas: {{ .Values.trainer.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: trainer
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: trainer
+    spec:
+      containers:
+        - name: trainer
+          image: {{ .Values.trainer.image | quote }}
+          imagePullPolicy: {{ .Values.trainer.imagePullPolicy }}
+          {{- with .Values.trainer.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}

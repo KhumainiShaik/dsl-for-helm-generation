@@ -1,0 +1,15 @@
+apps:
+  blog:
+    components:
+      web:
+        replicas: 3
+        service: {type: ClusterIP, port: 8080}
+        containers:
+        - {name: web, image: 'myblog/web:1.0', port: 8080}
+        image: myblog/web:1.0
+        port: 8080
+      db:
+        image: postgres:15
+        storage: 10Gi
+        service: {type: ClusterIP, port: 5432}
+        port: 5432

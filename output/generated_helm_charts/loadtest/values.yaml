@@ -1,0 +1,10 @@
+apps:
+  loadtest:
+    components:
+      worker:
+        replicas: 2
+        containers:
+        - {name: worker, image: 'worker:latest', port: 8080}
+        image: worker:latest
+        port: 8080
+    autoscaler: {min: 2, max: 10, cpuPercent: 75}

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-api
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      containers:
+        - name: api
+          image: {{ .Values.api.containers.api.image | quote }}
+          imagePullPolicy: {{ .Values.api.containers.api.imagePullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.api.containers.api.port }}
+          {{- with .Values.api.containers.api.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        - name: envoy
+          image: {{ .Values.api.containers.envoy.image | quote }}
+          imagePullPolicy: {{ .Values.api.containers.envoy.imagePullPolicy }}

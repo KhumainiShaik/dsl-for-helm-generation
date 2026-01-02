@@ -1,0 +1,12 @@
+nameOverride: ""
+fullnameOverride: ""
+
+auth:
+  replicas: 1
+  image: "auth:1"
+  imagePullPolicy: IfNotPresent
+  containerPort: 8081
+  secretEnv:
+    envName: "DB_PASS"
+    secretName: "db-credentials"
+    secretKey: "password"

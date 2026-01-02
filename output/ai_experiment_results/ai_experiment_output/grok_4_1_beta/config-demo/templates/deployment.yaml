@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: configapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configapp
+  template:
+    metadata:
+      labels:
+        app: configapp
+    spec:
+      containers:
+      - name: configapp
+        image: {{ .Values.configapp.image }}
+        ports:
+        - containerPort: {{ .Values.configapp.port }}
+        envFrom:
+        - configMapRef:
+            name: {{ .Values.configapp.configMapName }}

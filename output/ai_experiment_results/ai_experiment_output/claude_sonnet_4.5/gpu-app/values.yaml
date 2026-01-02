@@ -1,0 +1,10 @@
+# Default values for gpu-app
+nameOverride: ""
+fullnameOverride: ""
+
+trainer:
+  image: trainer:gpu
+  replicas: 1
+  resources:
+    cpu: 2000m
+    memory: 8Gi

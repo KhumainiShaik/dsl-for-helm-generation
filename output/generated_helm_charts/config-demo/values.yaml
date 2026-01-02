@@ -1,0 +1,9 @@
+apps:
+  config-demo:
+    components:
+      configapp:
+        replicas: 1
+        containers:
+        - {name: configapp, image: 'config-app:1', port: 8080}
+        image: config-app:1
+        port: 8080

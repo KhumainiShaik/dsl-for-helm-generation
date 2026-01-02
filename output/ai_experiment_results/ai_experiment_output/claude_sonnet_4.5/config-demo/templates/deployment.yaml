@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-configapp
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    component: configapp
+spec:
+  replicas: {{ .Values.configapp.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      component: configapp
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        component: configapp
+    spec:
+      containers:
+      - name: configapp
+        image: {{ .Values.configapp.image }}
+        ports:
+        - name: http
+          containerPort: {{ .Values.configapp.port }}
+          protocol: TCP
+        envFrom:
+        - configMapRef:
+            name: {{ .Values.configapp.configMap.name }}

@@ -1,0 +1,20 @@
+nameOverride: ""
+fullnameOverride: ""
+
+frontend:
+  replicas: 1
+  image: "shop/ui:2.0"
+  imagePullPolicy: IfNotPresent
+  containerPort: 80
+  service:
+    type: ClusterIP
+    port: 80
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  host: "shop.example.com"
+  tls:
+    enabled: true
+    secretName: ""

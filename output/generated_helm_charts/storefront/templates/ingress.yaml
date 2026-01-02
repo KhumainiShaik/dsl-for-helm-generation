@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "chart.fullname" . }}-ingress
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+spec:
+  rules:
+    - host: {{ index .Values.apps "storefront" "ingress" "host" | default "store.example.com" }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "chart.fullname" . }}-web
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - store.example.com
+      secretName: {{ include "chart.fullname" . }}-tls

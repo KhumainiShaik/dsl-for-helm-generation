@@ -1,0 +1,26 @@
+nameOverride: ""
+fullnameOverride: ""
+
+web:
+  replicas: 3
+  image: "myblog/web:1.0"
+  imagePullPolicy: IfNotPresent
+  containerPort: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+
+db:
+  replicas: 1
+  image: "postgres:15"
+  imagePullPolicy: IfNotPresent
+  containerPort: 5432
+  service:
+    type: ClusterIP
+    port: 5432
+  persistence:
+    enabled: true
+    size: "10Gi"
+    accessModes:
+      - ReadWriteOnce
+    storageClass: ""

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trainer
+spec:
+  replicas: {{ .Values.trainer.replicas }}
+  selector:
+    matchLabels:
+      app: trainer
+  template:
+    metadata:
+      labels:
+        app: trainer
+    spec:
+      containers:
+      - name: trainer
+        image: {{ .Values.trainer.image }}
+        resources:
+{{ toYaml .Values.trainer.resources | indent 10 }}

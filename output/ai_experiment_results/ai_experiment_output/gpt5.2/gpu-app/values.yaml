@@ -1,0 +1,14 @@
+nameOverride: ""
+fullnameOverride: ""
+
+trainer:
+  replicas: 1
+  image: "trainer:gpu"
+  imagePullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: "2000m"
+      memory: "8Gi"
+    limits:
+      cpu: "2000m"
+      memory: "8Gi"

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-auth
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: auth
+spec:
+  replicas: {{ .Values.auth.replicas }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: auth
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: auth
+    spec:
+      containers:
+        - name: auth
+          image: {{ .Values.auth.image | quote }}
+          imagePullPolicy: {{ .Values.auth.imagePullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.auth.containerPort }}
+          env:
+            - name: {{ .Values.auth.secretEnv.envName | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.secretEnv.secretName | quote }}
+                  key: {{ .Values.auth.secretEnv.secretKey | quote }}

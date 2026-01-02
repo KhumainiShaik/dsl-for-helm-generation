@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "chart.fullname" . }}-db
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    component: db
+spec:
+  serviceName: {{ include "chart.fullname" . }}-db
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+      component: db
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+        component: db
+    spec:
+      containers:
+      - name: db
+        image: {{ .Values.db.image }}
+        ports:
+        - name: postgres
+          containerPort: {{ .Values.db.port }}
+          protocol: TCP
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: {{ .Values.db.storage }}

@@ -1,0 +1,12 @@
+# Default values for secure
+nameOverride: ""
+fullnameOverride: ""
+
+auth:
+  image: auth:1
+  replicas: 1
+  port: 8081
+  secretEnv:
+    name: DB_PASS
+    secretName: db-credentials
+    key: password

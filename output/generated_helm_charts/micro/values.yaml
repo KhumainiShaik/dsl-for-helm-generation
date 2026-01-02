@@ -1,0 +1,17 @@
+apps:
+  micro:
+    components:
+      api:
+        replicas: 1
+        service: {type: ClusterIP, port: 7000}
+        containers:
+        - {name: api, image: 'micro/api:1', port: 7000}
+        image: micro/api:1
+        port: 7000
+      worker:
+        replicas: 1
+        service: {type: ClusterIP, port: 9000}
+        containers:
+        - {name: worker, image: 'micro/worker:1', port: 9000}
+        image: micro/worker:1
+        port: 9000

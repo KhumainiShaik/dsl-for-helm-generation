@@ -1,0 +1,15 @@
+nameOverride: ""
+fullnameOverride: ""
+
+worker:
+  replicas: 2
+  image: "worker:latest"
+  imagePullPolicy: IfNotPresent
+  containerPort: 8080
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  cpu:
+    targetAverageUtilization: 75

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-loadtest-worker
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+    component: worker
+spec:
+  replicas: {{ index .Values.apps "loadtest" "components" "worker" "replicas" | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ include "chart.fullname" . }}
+      component: worker
+  template:
+    metadata:
+      labels:
+        app: {{ include "chart.fullname" . }}
+        component: worker
+    spec:
+      containers:
+        - name: worker
+          image: {{ index .Values.apps "loadtest" "components" "worker" "image" | default "nginx:latest" }}
+          ports:
+            - containerPort: {{ index .Values.apps "loadtest" "components" "worker" "port" | default 8080 }}

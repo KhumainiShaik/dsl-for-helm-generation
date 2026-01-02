@@ -1,0 +1,11 @@
+nameOverride: ""
+fullnameOverride: ""
+
+web:
+  replicas: 2
+  image: "nginx:1.25"
+  imagePullPolicy: IfNotPresent
+  containerPort: 80
+  service:
+    type: ClusterIP
+    port: 80

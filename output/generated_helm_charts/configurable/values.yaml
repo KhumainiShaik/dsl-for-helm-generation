@@ -1,0 +1,9 @@
+apps:
+  configurable:
+    components:
+      web:
+        replicas: 3
+        containers:
+        - {name: web, image: 'web:1', port: 80}
+        image: web:1
+        port: 80

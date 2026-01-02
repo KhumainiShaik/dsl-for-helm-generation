@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}-config-demo-configapp
+  namespace: {{ .Values.namespace | default "default" }}
+  labels:
+    app: {{ include "chart.fullname" . }}
+    component: configapp
+spec:
+  replicas: {{ index .Values.apps "config-demo" "components" "configapp" "replicas" | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ include "chart.fullname" . }}
+      component: configapp
+  template:
+    metadata:
+      labels:
+        app: {{ include "chart.fullname" . }}
+        component: configapp
+    spec:
+      containers:
+        - name: configapp
+          image: {{ index .Values.apps "config-demo" "components" "configapp" "image" | default "nginx:latest" }}
+          ports:
+            - containerPort: {{ index .Values.apps "config-demo" "components" "configapp" "port" | default 8080 }}

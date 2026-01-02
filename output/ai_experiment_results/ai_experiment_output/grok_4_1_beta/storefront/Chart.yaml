@@ -1,0 +1,4 @@
+apiVersion: v2
+name: storefront
+description: Storefront application with microservices
+version: 0.1.0

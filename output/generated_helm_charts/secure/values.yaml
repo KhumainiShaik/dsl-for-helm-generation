@@ -1,0 +1,9 @@
+apps:
+  secure:
+    components:
+      auth:
+        replicas: 1
+        containers:
+        - {name: auth, image: 'auth:1', port: 8081}
+        image: auth:1
+        port: 8081
